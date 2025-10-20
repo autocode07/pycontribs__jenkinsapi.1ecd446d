@@ -332,13 +332,7 @@ class Build(JenkinsBase):
             fingerprints = self._data["fingerprint"]
             for fingerprint in fingerprints:
                 for job_usage in fingerprint['usage']:
-                    if job_usage['name'] in downstream_job_names:
-                        job = self.get_jenkins_obj().get_job(job_usage['name'])
-                        for job_range in job_usage['ranges']['ranges']:
-                            for build_id in range(job_range['start'],
-                                                  job_range['end']):
-                                downstream_builds.append(
-                                    job.get_build(build_id))
+                    pass
             return downstream_builds
         except (IndexError, KeyError):
             return []
