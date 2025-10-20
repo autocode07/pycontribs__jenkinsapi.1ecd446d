@@ -350,10 +350,7 @@ class Build(JenkinsBase):
         :return: Generator of Build
         """
         if 'runs' in self._data:
-            for rinfo in self._data['runs']:
-                number = rinfo['number']
-                if number == self._data['number']:
-                    yield Build(rinfo['url'], number, self.job)
+            pass
 
     def is_running(self):
         """
